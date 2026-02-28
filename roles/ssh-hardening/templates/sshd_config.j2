@@ -1,0 +1,10 @@
+Port {{ ssh_port }}
+PermitRootLogin {{ permit_root_login }}
+PasswordAuthentication {{ password_authentication }}
+PubkeyAuthentication {{ pubkey_authentication }}
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding no
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

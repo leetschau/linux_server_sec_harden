@@ -1,0 +1,11 @@
+---
+- name: Harden SSH configuration
+  hosts: servers
+  become: yes
+  vars_prompt:
+    - name: root_password
+      prompt: "Enter root password"
+      private: yes
+      confirm: yes
+  roles:
+    - ssh-hardening

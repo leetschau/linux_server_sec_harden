@@ -1,0 +1,5 @@
+ssh_port: 22
+permit_root_login: "no"
+password_authentication: "no"
+pubkey_authentication: "yes"
+sshd_service_name: sshd

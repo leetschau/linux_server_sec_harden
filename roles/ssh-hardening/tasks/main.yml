@@ -1,0 +1,44 @@
+---
+- name: Set root password
+  user:
+    name: root
+    password: "{{ root_password | password_hash('sha512') }}"
+
+- name: Create admin user
+  user:
+    name: "{{ admin_user }}"
+    shell: /bin/bash
+    groups: sudo
+    append: yes
+    state: present
+
+- name: Deploy admin SSH public key
+  authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_ssh_public_key }}"
+    state: present
+    exclusive: no
+
+- name: Gather service facts
+  service_facts:
+
+- name: Set sshd service name (Debian/Ubuntu)
+  set_fact:
+    sshd_service_name: ssh
+  when: "'ssh' in ansible_facts.services and 'sshd' not in ansible_facts.services"
+
+- name: Configure sshd
+  template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: '0644'
+    validate: sshd -t -f %s
+  notify: Restart sshd
+
+- name: Ensure sshd is running
+  service:
+    name: "{{ sshd_service_name }}"
+    state: started
+    enabled: yes
